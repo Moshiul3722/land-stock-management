@@ -583,7 +583,8 @@
                 @php $last = $lastReceipts->get($item->product_id); @endphp
                 <tr>
                     <td class="text-center">{{ $bnNum($loop->iteration) }}</td>
-                    <td>{{ $item->product->name }}</td>
+                    {{-- English name, then the Bangla name in brackets when there is one --}}
+                    <td>{{ $item->product->name }}@if (trim((string) $item->product->name_bn) !== '' && trim((string) $item->product->name_bn) !== trim((string) $item->product->name)) ({{ $item->product->name_bn }})@endif</td>
                     <td class="text-center">
                         @if ($last)
                             {{ $bnDate($last['date_iso']) }}
