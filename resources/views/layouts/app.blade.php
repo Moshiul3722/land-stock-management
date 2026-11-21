@@ -308,6 +308,10 @@
                 $topbarDeptName = $topbarDept
                     ? (($topbarBn ? ($topbarDept->name_bn ?: $topbarDept->name) : $topbarDept->name) ?: $topbarDept->name)
                     : null;
+                // No section / department (e.g. a vehicle driver): Deputy Secretary (Admin-1)
+                if (! trim((string) $topbarDeptName)) {
+                    $topbarDeptName = $topbarBn ? 'উপসচিব (প্রশাসন-১)' : 'Deputy Secretary (Admin-1)';
+                }
                 $topbarToday = now()->locale($topbarBn ? 'bn' : 'en')->translatedFormat($topbarBn ? 'l, j F Y' : 'l, d M Y');
                 if ($topbarBn) {
                     $topbarToday = strtr($topbarToday, ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']);
