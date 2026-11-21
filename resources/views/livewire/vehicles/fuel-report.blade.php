@@ -19,6 +19,9 @@
             .fuel-report table { font-size: 13px; }
         }
         .fuel-report .print-only { display: none; }
+        /* The two tables: a shorter header row with larger text, closer to the card title */
+        .fuel-report .content .card > .card-body:has(> .table-responsive) { padding-top: 0.5rem !important; }
+        .fuel-report .content .card table.table > thead > tr > th { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; font-size: 1.0625rem !important; color: #334155 !important; }
     </style>
 
     @include('livewire.vehicles.partials.page-top')
