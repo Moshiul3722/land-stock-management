@@ -479,6 +479,10 @@
         // The requester's department, in Bangla when it has a Bangla name
         $department = $requisition->requestedBy->department;
         $departmentName = trim((string) ($department->name_bn ?? '')) !== '' ? $department->name_bn : (string) ($department->name ?? '');
+        // No section / department (e.g. a vehicle driver): the slip goes under Deputy Secretary (Admin-1)
+        if (trim($departmentName) === '') {
+            $departmentName = 'উপসচিব (প্রশাসন-১)';
+        }
         // Numbers in Bangla digits
         $bnNum = fn ($value) => strtr((string) $value, ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']);
         // A date in Bangla: ১৩ নভেম্বর ২০২৬
